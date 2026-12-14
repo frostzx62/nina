@@ -1,1 +1,2272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>jogo nina ❤️</title>
+<style> #loveEnding {
+  max-width: 650px;
+  line-height: 1.6;
+  color: #ffe5f3;
+  text-shadow: 1px 1px 3px #542044;
+}
 
+#loveEnding strong {
+  color: #ffb5dc;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+  pointer-events: none;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+#attackButton{
+  position:fixed;
+  right:25px;
+  bottom:35px;
+  z-index:20;
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  border:3px solid #ff9aaa;
+  background:linear-gradient(145deg,#e52d55,#78132d);
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  box-shadow:0 5px 0 #390b1c;
+  touch-action:none;
+}
+
+#attackButton span{
+  display:block;
+  font-size:11px;
+}
+
+#attackButton:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #390b1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101522;font-family:Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{display:block;width:100vw;height:100dvh;image-rendering:pixelated}
+#hud{position:fixed;top:14px;left:14px;z-index:5;color:white;font-size:19px;font-weight:bold;text-shadow:2px 2px 4px #24132f;background:#201a35dd;border:2px solid #e6a6d5;border-radius:12px;padding:8px 13px;pointer-events:none}
+#playerHealth{
+  position:fixed;
+  top:65px;
+  left:14px;
+  z-index:10;
+  width:190px;
+  padding:8px;
+  color:white;
+  background:#201a35dd;
+  border:2px solid #e6a6d5;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+#healthBar{
+  width:100%;
+  height:13px;
+  margin:5px 0;
+  background:#390d20;
+  border:1px solid #ff9aaa;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+#healthFill{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#ff174f,#ff7895);
+  transition:width .2s;
+}
+#message{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;color:white;background:#211b32ed;border:2px solid #c58bd0;border-radius:12px;padding:9px 14px;font-size:13px;text-align:center;white-space:nowrap;pointer-events:none}
+/* JOYSTICK VIRTUAL */
+#joystick {
+  position: fixed;
+  left: 25px;
+  bottom: 25px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: rgba(90, 55, 100, 0.55);
+  border: 3px solid #edc5ff;
+  box-shadow: 0 0 20px #d36ab355;
+  z-index: 15;
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#joystickKnob {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffb0df, #b94b9b);
+  border: 3px solid white;
+  box-shadow: 0 4px 12px #0008;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media(max-width:600px) {
+  #joystick {
+    width: 135px;
+    height: 135px;
+    left: 18px;
+    bottom: 20px;
+  }
+}
+#up{grid-column:2;grid-row:1}#left{grid-column:1;grid-row:2}#right{grid-column:3;grid-row:2}#down{grid-column:2;grid-row:3}
+#hint{position:fixed;right:13px;bottom:13px;color:#ffffffd0;font-size:11px;text-align:right;pointer-events:none;z-index:5;text-shadow:1px 1px 3px black}
+#victory{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;color:white;background:radial-gradient(ellipse at center,#a34d91,#45234f 55%,#151326 100%)}
+#victory h1{font-size:clamp(34px,9vw,76px);color:#ffe0f2;text-shadow:4px 4px #a52e73,0 0 25px #ff8bd3;margin:12px}
+#victory p{font-size:clamp(15px,4vw,22px)}
+#victory button{background:#f3a6d3;border:3px solid white;border-radius:13px;padding:13px 24px;font-size:18px;font-weight:bold;color:#452044}
+#gameOver {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  background: radial-gradient(
+    circle,
+    #7d203c,
+    #351326 65%,
+    #100912
+  );
+}
+
+#gameOver h1 {
+  color: #ffb4c5;
+  font-size: clamp(40px, 10vw, 75px);
+  text-shadow: 4px 4px #5b102b;
+  margin: 15px;
+}
+
+#gameOver p {
+  font-size: 18px;
+  color: #ffdce5;
+}
+
+#gameOver button {
+  background: linear-gradient(145deg, #ff7599, #c52c55);
+  border: 3px solid white;
+  border-radius: 15px;
+  padding: 15px 28px;
+  font-size: 19px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+@media(max-width:600px){
+#message{top:68px;font-size:11px}
+#controls{width:140px;height:132px;left:13px;bottom:15px}
+.pad{font-size:22px}
+#hint{font-size:10px}
+}
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(
+    circle,
+    #71365f,
+    #351d45 65%,
+    #120f20
+  );
+  color: white;
+}
+
+.start-content {
+  padding: 25px;
+}
+
+.start-hearts {
+  font-size: 45px;
+  animation: heartbeat 1.5s infinite;
+}
+
+#startScreen h1 {
+  color: #ffc5e5;
+  font-size: clamp(35px, 8vw, 65px);
+  text-shadow: 3px 3px #812b65;
+  margin: 20px 0;
+}
+
+#startScreen p {
+  font-size: 18px;
+  color: #ffe2f3;
+  margin-bottom: 35px;
+}
+
+#startButton {
+  padding: 17px 55px;
+  border: 3px solid white;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ff75b8, #c52c79);
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #751b50;
+}
+
+#startButton:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #751b50;
+}
+
+#startScreen span {
+  display: block;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #eac5e2;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+</style>
+</head>
+<body>
+<div id="startScreen">
+  <div class="start-content">
+    <div class="start-hearts">❤️ 💗 ❤️</div>
+
+    <h1>joguinho pra  minha princesa</h1>
+
+    <p>tem que pegar os coração no mapa pra evoluir as kagune e ir no portal, tem 3 fase amor...</p>
+
+    <button id="startButton">JOGAR ❤️</button>
+
+    <span>meu primeiro jogo, não julga... ✨</span>
+  </div>
+</div>
+
+<canvas id="game"></canvas>
+
+<div id="hud">❤️ <span id="count">0</span>/3</div>
+
+<div id="playerHealth">
+  <span>❤️ RIZE</span>
+  <div id="healthBar">
+    <div id="healthFill"></div>
+  </div>
+  <span id="healthText">200 / 200 HP</span>
+</div>
+
+<div id="message">Encontre os três corações e descubra o portal ✨</div>
+
+<div id="joystick">
+  <div id="joystickKnob"></div>
+</div>
+
+<button id="attackButton">
+  🩸
+  <span>ATACAR</span>
+</button>
+
+<div id="hint">WASD ou setas<br>Controles na tela</div>
+
+
+<div id="victory">
+  <div id="petalRain"></div>
+
+  <div style="font-size:55px">🌹 💗 🌹</div>
+
+  <h1>EU TE AMO, NINA ❤️</h1>
+
+  <h2>casa comigo.</h2>
+
+  <p id="loveEnding">
+    Nina, Já vi dezenas de filmes e animes de romances tentando entender o que era o amor, mas bastou um olhar seu para eu descobrir.;
+
+    Mas sabe de uma coisa?
+
+    <strong>So voce conseguiu me mostrar oque realmente é o amor.</strong>
+
+    Eu fico pensando em como as coisas mudaram desde que
+    você entrou na minha vida.
+
+    Foram as nossas conversas bobas, nossas risadas,
+    os momentos antes de dormir e até as pequenas coisas
+    do dia a dia que fizeram você se tornar tão especial.
+
+    Eu não preciso de um mundo perfeito.
+    Só quero continuar criando momentos com você.
+
+    Se eu pudesse escolher novamente quem encontrar
+    no final de todas as minhas aventuras...
+
+    <strong>Eu escolheria você. Sempre você. ❤️</strong>
+
+    Obrigado por existir, minha princesa.
+  </p>
+
+    <h2>te amooooo 🌹</h2>
+
+  <button onclick="restart()">Jogar novamente ❤️</button>
+</div>
+
+<!-- TELA DE DERROTA -->
+<div id="gameOver">
+  <div style="font-size:65px">💔🥀</div>
+
+  <h1>VOCÊ PERDEU, MUITO RUIM KKKKK!</h1>
+
+  <p>A Rize morreu</p>
+  <p>Vai de novo amor ❤️</p>
+
+  <button onclick="restart()">
+    Clica aqui princesa ❤️
+  </button>
+</div>
+
+<script>// ========================================
+// JOYSTICK VIRTUAL PARA CELULAR
+// ========================================
+
+const joystick = document.getElementById("joystick");
+const knob = document.getElementById("joystickKnob");
+
+let joystickActive = false;
+let joystickX = 0;
+let joystickY = 0;
+
+const joystickRadius = 43;
+
+function updateJoystick(e) {
+
+  const rect = joystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let dx = e.clientX - centerX;
+  let dy = e.clientY - centerY;
+
+  const distance = Math.hypot(dx, dy);
+
+  if(distance > joystickRadius) {
+    dx = dx / distance * joystickRadius;
+    dy = dy / distance * joystickRadius;
+  }
+
+  joystickX = dx / joystickRadius;
+  joystickY = dy / joystickRadius;
+
+  knob.style.left = `calc(50% + ${dx}px)`;
+  knob.style.top = `calc(50% + ${dy}px)`;
+}
+
+joystick.addEventListener("pointerdown", e => {
+  e.preventDefault();
+
+  joystickActive = true;
+
+  joystick.setPointerCapture(e.pointerId);
+
+  updateJoystick(e);
+});
+
+joystick.addEventListener("pointermove", e => {
+  if(!joystickActive) return;
+
+  updateJoystick(e);
+});
+
+function stopJoystick() {
+  joystickActive = false;
+
+  joystickX = 0;
+  joystickY = 0;
+
+  knob.style.left = "50%";
+  knob.style.top = "50%";
+}
+
+joystick.addEventListener("pointerup", stopJoystick);
+joystick.addEventListener("pointercancel", stopJoystick);
+joystick.addEventListener("lostpointercapture", stopJoystick);
+"use strict";
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=640,H=360,T=24,MW=48,MH=36;
+
+canvas.width=W;
+canvas.height=H;
+ctx.imageSmoothingEnabled=false;
+
+let world=[],decor=[],hearts=[],particles=[],fireflies=[];
+// PRESENTES E CARTINHAS PARA NINA
+let loveNotes = [];
+let loveFlowers = [];
+let petals = [];
+
+const romanticMessages = [
+  "💌 Carta 1: Desde que você chegou, meus dias ficaram mais bonitos.",
+  "💌 Carta 2: Seu sorriso é uma das minhas coisas favoritas no mundo.",
+  "💌 Carta 3: Mesmo nas fases difíceis, eu escolheria ficar com você.",
+];
+
+const flowerMessages = [
+  "🌹 Uma flor para a menina mais especial do meu mundo.",
+  "🌷 Essa flor é bonita, mas ainda perde para você.",
+  "🌸 Cada flor me lembra um motivo para sorrir: você."
+];
+let collected=0,won=false,gameTime=0;
+
+// VIDA DA RIZE
+let playerHP = 200;
+const maxPlayerHP = 200;
+let playerInvulnerability = 0;
+
+// SISTEMA DE FASES
+let currentLevel = 1;
+const totalLevels = 3;
+let enemies = [];
+let keysCollected = 0;
+let requiredKeys = 2;
+// SISTEMA DE COMBATE DA RIZE
+let attacking = false;
+let attackCooldown = 0;
+let attackDirection = "right";
+
+let attackHitDone = false;
+let attackTarget = null;
+let attackHits = [false, false, false, false];
+
+// Animação individual de cada kagune
+let kaguneAttackTimers = [-1, -1, -1, -1];
+
+const KAGUNE_ATTACK_DURATION = 18;
+const KAGUNE_ATTACK_STAGGER = 3;
+
+const ATTACK_RANGE = 65;
+const ATTACK_DAMAGE = 1;
+const ATTACK_COOLDOWN = 35;
+let introStart=0,introDone=false;
+let camera={x:0,y:0};
+let keys={},keyboard={};
+
+const buttons = {};
+const touchPointers = {
+  up: new Set(),
+  down: new Set(),
+  left: new Set(),
+  right: new Set()
+};
+
+
+
+let player={
+ x:0,y:0,w:12,h:12,
+ speed:2.1,dir:"down",walk:0,moving:false
+};
+
+let portal={x:0,y:0};
+
+function resize(){
+ canvas.style.width=innerWidth+"px";
+ canvas.style.height=innerHeight+"px";
+}
+addEventListener("resize",resize);
+resize();
+
+function rand(x,y,n=0){
+ let v=Math.sin(x*127.1+y*311.7+n*74.7)*43758.5453;
+ return v-Math.floor(v);
+}
+
+function distance(x1,y1,x2,y2){
+ return Math.hypot(x1-x2,y1-y2);
+}
+
+function tile(x,y){
+ if(x<0||y<0||x>=MW||y>=MH)return 1;
+ return world[y][x];
+}
+
+function shadow(x,y,rx,ry,alpha=.35){
+ ctx.save();
+ ctx.globalAlpha=alpha;
+ ctx.fillStyle="#170f24";
+ ctx.beginPath();
+ ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.restore();
+}
+
+// ========================================
+// MAPA
+// ========================================
+
+function makeWorld(){
+
+ world=[];decor=[];hearts=[];particles=[];fireflies=[];
+ enemies = [];
+ kaguneAttackTimers = [-1, -1, -1, -1];
+ attackCooldown = 0;
+ attacking = false;
+ attackHitDone = false;
+ attackTarget = null;
+ keysCollected = 0;
+ collected=0;won=false;
+
+ introStart=performance.now();
+ introDone=false;
+
+ for(let y=0;y<MH;y++){
+  world[y]=[];
+  for(let x=0;x<MW;x++){
+   const border=x===0||y===0||x===MW-1||y===MH-1;
+   world[y][x]=(border||rand(x,y)>.955)?1:0;
+  }
+ }
+
+ for(let x=4;x<=43;x++)world[30][x]=0;
+ for(let y=8;y<=30;y++){
+  world[y][10]=0;
+  world[y][30]=0;
+  world[y][40]=0;
+ }
+ for(let x=10;x<=30;x++)world[18][x]=0;
+ for(let x=30;x<=40;x++)world[8][x]=0;
+
+ for(let y=27;y<=33;y++)
+  for(let x=3;x<=12;x++)world[y][x]=0;
+
+ for(let y=5;y<=11;y++)
+  for(let x=7;x<=13;x++)world[y][x]=0;
+
+ for(let y=15;y<=21;y++)
+  for(let x=27;x<=33;x++)world[y][x]=0;
+
+ hearts = [];
+
+const heartPositions = [];
+
+while (heartPositions.length < 3) {
+  const x = 2 + Math.floor(Math.random() * (MW - 4));
+  const y = 2 + Math.floor(Math.random() * (MH - 4));
+
+  const valid =
+    tile(x,y) === 0 &&
+    !heartPositions.some(h => distance(x,y,h.x,h.y) < 6) &&
+    distance(x,y,5,30) > 6 &&
+    distance(x,y,42,30) > 6;
+
+  if(valid) {
+    heartPositions.push({x,y});
+  }
+}
+
+hearts = heartPositions.map(pos => ({
+  x: pos.x * T,
+  y: pos.y * T,
+  got: false
+}));
+
+// CARTAS ESCONDIDAS PELO MAPA
+loveNotes = [
+  {x:18*T, y:30*T, got:false, id:0},
+  {x:20*T, y:18*T, got:false, id:1},
+  {x:35*T, y:8*T, got:false, id:2}
+];
+
+// FLORES PARA NINA
+loveFlowers = [
+  {x:25*T, y:30*T, got:false, id:0},
+  {x:25*T, y:18*T, got:false, id:1},
+  {x:37*T, y:8*T, got:false, id:2}
+];
+
+petals = [];
+
+ portal={x:42*T,y:30*T};
+
+ player.x=5*T;
+ player.y=30*T;
+ player.dir="down";
+ player.walk=0;
+ player.moving=false;
+
+ const safe=[
+  {x:5,y:30,r:4},
+  {x:10,y:8,r:3},
+  {x:30,y:18,r:3},
+  {x:40,y:8,r:3},
+  {x:42,y:30,r:3}
+ ];
+
+ for(let y=2;y<MH-2;y++){
+  for(let x=2;x<MW-2;x++){
+   if(tile(x,y))continue;
+
+   let protectedArea=safe.some(a=>distance(x,y,a.x,a.y)<a.r);
+
+   if(y===30||x===10||x===30||x===40||y===18||y===8)
+    protectedArea=true;
+
+   if(protectedArea)continue;
+
+   const r=rand(x,y,7);
+
+   if(r>.945)decor.push({x,y,type:"tree"});
+   else if(r>.89)decor.push({x,y,type:"rock"});
+   else if(r>.80)decor.push({x,y,type:"mushroom"});
+   else if(r>.68)decor.push({x,y,type:"flower"});
+   else if(r>.54)decor.push({x,y,type:"grass"});
+   else if(r>.525)decor.push({x,y,type:"crystal"});
+  }
+ }
+
+ for(let i=0;i<45;i++){
+  fireflies.push({
+   x:Math.random()*MW*T,
+   y:Math.random()*MH*T,
+   phase:Math.random()*6.28,
+   speed:.01+Math.random()*.025
+  });
+ }
+
+ camera.x=0;
+ camera.y=0;
+ keys={};
+ keyboard={};
+
+ for(const set of Object.values(touchPointers))set.clear();
+ for(const b of Object.values(buttons))b.classList.remove("pressed");
+
+ document.getElementById("count").textContent="0";
+ document.getElementById("victory").style.display="none";
+ document.getElementById("message").textContent=
+  "Encontre os três corações e descubra o portal ✨";
+
+  // CRIAR INIMIGOS DA FASE
+
+  if(currentLevel >= 2){
+
+  const enemyCount = currentLevel === 2 ? 3 : 6;
+
+  for(let i = 0; i < enemyCount; i++){
+
+    enemies.push({
+  x: (15 + i * 4) * T,
+  y: (12 + (i % 3) * 5) * T,
+
+  speed: currentLevel === 2 ? 0.7 : 1.1,
+
+  size: 12,
+
+  hp: 200,
+ maxHp: 200,
+  phase: Math.random() * 6.28
+ });
+
+  }
+
+  }
+}
+
+// ========================================
+// COLISÃO
+// ========================================
+
+function blocked(px,py){
+ const points=[
+  [px,py],[px+player.w,py],
+  [px,py+player.h],[px+player.w,py+player.h]
+ ];
+
+ for(const p of points){
+  if(tile(Math.floor(p[0]/T),Math.floor(p[1]/T)))return true;
+ }
+
+ for(const d of decor){
+  if(d.type!=="tree"&&d.type!=="rock")continue;
+
+  const ox=d.x*T+5,oy=d.y*T+7;
+
+  if(px<ox+14&&px+player.w>ox&&py<oy+12&&py+player.h>oy)
+   return true;
+ }
+ return false;
+}
+
+function move(dx,dy){
+ let moved=false;
+ const nx=player.x+dx;
+ const ny=player.y+dy;
+
+ if(!blocked(nx,player.y)){
+  player.x=nx;
+  moved=true;
+ }
+
+ if(!blocked(player.x,ny)){
+  player.y=ny;
+  moved=true;
+ }
+
+ return moved;
+}
+
+// ========================================
+// TERRENO
+// ========================================
+
+function drawGround(x,y,sx,sy){
+ const colors=["#526b4e","#5b7352","#627b55","#526849","#6b8058"];
+ ctx.fillStyle=colors[Math.floor(rand(x,y)*colors.length)];
+ ctx.fillRect(sx,sy,T,T);
+
+ ctx.fillStyle="#43543f";
+ ctx.fillRect(sx+2,sy+17,7,3);
+ ctx.fillRect(sx+15,sy+7,5,3);
+ ctx.fillRect(sx+10,sy+21,4,2);
+
+ ctx.fillStyle="#8b9864";
+ ctx.fillRect(sx+3,sy+4,5,2);
+ ctx.fillRect(sx+16,sy+15,4,2);
+
+ if(rand(x,y,2)>.45){
+  ctx.fillStyle="#91ad68";
+  ctx.fillRect(sx+2,sy+1,2,5);
+  ctx.fillRect(sx+5,sy+3,2,3);
+ }
+
+ if(rand(x,y,3)>.55){
+  ctx.fillStyle="#b2c77a";
+  ctx.fillRect(sx+17,sy+2,2,4);
+  ctx.fillRect(sx+20,sy+4,2,3);
+ }
+
+ if(rand(x,y,4)>.8){
+  ctx.fillStyle="#b49aab";
+  ctx.fillRect(sx+8,sy+10,4,3);
+  ctx.fillStyle="#e1c4d7";
+  ctx.fillRect(sx+9,sy+10,2,1);
+ }
+
+ if(rand(x,y,5)>.88){
+  ctx.fillStyle="#d4a5ca";
+  ctx.fillRect(sx+13,sy+12,2,2);
+ }
+}
+
+function drawWall(x,y,sx,sy){
+ ctx.fillStyle="#493b4e";
+ ctx.fillRect(sx,sy,T,T);
+
+ ctx.fillStyle="#776078";
+ ctx.fillRect(sx,sy,24,7);
+
+ ctx.fillStyle="#8c7184";
+ ctx.fillRect(sx+2,sy+1,9,3);
+
+ ctx.fillStyle="#59465d";
+ ctx.fillRect(sx+2,sy+8,20,7);
+
+ ctx.fillStyle="#382e43";
+ ctx.fillRect(sx+1,sy+16,22,8);
+
+ ctx.fillStyle="#6e596d";
+ ctx.fillRect(sx+4,sy+9,5,4);
+ ctx.fillRect(sx+14,sy+17,7,3);
+
+ ctx.fillStyle="#30283c";
+ ctx.fillRect(sx+11,sy+2,2,7);
+ ctx.fillRect(sx+7,sy+17,3,4);
+
+ if(rand(x,y,9)>.5){
+  ctx.fillStyle="#9c8294";
+  ctx.fillRect(sx+16,sy+3,4,2);
+ }
+}
+
+// ========================================
+// ÁRVORES
+// ========================================
+
+function drawTree(x,y,sx,sy){
+ shadow(sx+12,sy+25,22,8,.48);
+
+ ctx.fillStyle="#493342";
+ ctx.fillRect(sx+4,sy+19,17,8);
+ ctx.fillRect(sx+1,sy+23,8,3);
+ ctx.fillRect(sx+17,sy+23,9,3);
+
+ ctx.fillStyle="#563b3b";
+ ctx.fillRect(sx+7,sy+3,12,23);
+ ctx.fillStyle="#80504b";
+ ctx.fillRect(sx+9,sy+5,5,18);
+ ctx.fillStyle="#a36b61";
+ ctx.fillRect(sx+10,sy+6,2,11);
+ ctx.fillStyle="#382d3e";
+ ctx.fillRect(sx+16,sy+7,3,15);
+
+ ctx.fillStyle="#64404d";
+ ctx.fillRect(sx+2,sy+8,7,4);
+ ctx.fillRect(sx+17,sy+11,7,4);
+
+ ctx.fillStyle="#382d4c";
+ ctx.fillRect(sx-7,sy-1,38,22);
+ ctx.fillRect(sx-3,sy-6,31,24);
+
+ ctx.fillStyle="#68446d";
+ ctx.fillRect(sx-5,sy-9,33,21);
+ ctx.fillRect(sx+1,sy-13,24,19);
+
+ ctx.fillStyle="#86517e";
+ ctx.fillRect(sx-2,sy-10,28,14);
+ ctx.fillRect(sx+3,sy-15,19,13);
+
+ ctx.fillStyle="#ad6b98";
+ ctx.fillRect(sx+3,sy-12,17,6);
+ ctx.fillRect(sx-1,sy-5,10,5);
+
+ ctx.fillStyle="#d08caf";
+ ctx.fillRect(sx+6,sy-13,9,3);
+ ctx.fillRect(sx+17,sy-8,7,3);
+
+ ctx.fillStyle="#49344f";
+ ctx.fillRect(sx-5,sy+5,9,8);
+ ctx.fillRect(sx+20,sy+4,8,8);
+
+ ctx.fillStyle="#e4a4c8";
+ ctx.fillRect(sx+7,sy-12,3,2);
+ ctx.fillRect(sx+19,sy-6,3,2);
+}
+
+function drawRock(sx,sy){
+ shadow(sx+13,sy+20,13,5,.55);
+
+ ctx.fillStyle="#403d50";
+ ctx.fillRect(sx+3,sy+14,19,7);
+ ctx.fillRect(sx+6,sy+9,14,10);
+
+ ctx.fillStyle="#777087";
+ ctx.fillRect(sx+5,sy+8,15,11);
+ ctx.fillRect(sx+8,sy+5,10,9);
+
+ ctx.fillStyle="#a49aaf";
+ ctx.fillRect(sx+8,sy+5,9,7);
+ ctx.fillRect(sx+11,sy+3,5,5);
+
+ ctx.fillStyle="#d1bed0";
+ ctx.fillRect(sx+10,sy+4,4,2);
+
+ ctx.fillStyle="#554b68";
+ ctx.fillRect(sx+15,sy+11,4,6);
+
+ ctx.fillStyle="#b17ca3";
+ ctx.fillRect(sx+5,sy+9,4,2);
+}
+
+// ========================================
+// FLORES E ELEMENTOS
+// ========================================
+
+function drawFlower(sx,sy,x,y){
+ const colors=["#ffb9d8","#f6dc8d","#d3b0ff","#fff0d7","#f18ba8"];
+ const c=colors[Math.floor(rand(x,y,4)*colors.length)];
+
+ ctx.fillStyle="#405d42";
+ ctx.fillRect(sx+11,sy+11,2,10);
+
+ ctx.fillStyle="#82a96b";
+ ctx.fillRect(sx+7,sy+15,5,2);
+ ctx.fillRect(sx+13,sy+17,5,2);
+
+ ctx.fillStyle=c;
+ ctx.fillRect(sx+7,sy+6,5,5);
+ ctx.fillRect(sx+14,sy+6,5,5);
+ ctx.fillRect(sx+10,sy+3,5,5);
+ ctx.fillRect(sx+10,sy+11,5,4);
+
+ ctx.fillStyle="#ffdf8b";
+ ctx.fillRect(sx+11,sy+8,4,4);
+}
+
+function drawMushroom(sx,sy){
+ shadow(sx+13,sy+19,9,3,.3);
+
+ ctx.fillStyle="#d9c9c9";
+ ctx.fillRect(sx+9,sy+10,7,10);
+
+ ctx.fillStyle="#8c3d78";
+ ctx.fillRect(sx+5,sy+8,15,6);
+ ctx.fillRect(sx+8,sy+5,9,5);
+
+ ctx.fillStyle="#d86eaa";
+ ctx.fillRect(sx+8,sy+6,8,3);
+
+ ctx.fillStyle="#fff0dd";
+ ctx.fillRect(sx+9,sy+8,3,2);
+ ctx.fillRect(sx+16,sy+11,2,2);
+}
+
+function drawCrystal(sx,sy){
+ shadow(sx+13,sy+21,11,4,.35);
+
+ ctx.fillStyle="#4e315e";
+ ctx.fillRect(sx+5,sy+18,16,5);
+
+ ctx.fillStyle="#7d45b5";
+ ctx.fillRect(sx+8,sy+5,10,15);
+
+ ctx.fillStyle="#bd7cf0";
+ ctx.fillRect(sx+10,sy+2,6,15);
+
+ ctx.fillStyle="#f0c9ff";
+ ctx.fillRect(sx+11,sy+3,3,9);
+
+ ctx.fillStyle="#ffb9e8";
+ ctx.fillRect(sx+16,sy+9,3,8);
+}
+
+// ========================================
+// MUNDO
+// ========================================
+
+function drawWorld(){
+ const startX=Math.floor(camera.x/T);
+ const startY=Math.floor(camera.y/T);
+ const endX=startX+Math.ceil(W/T)+2;
+ const endY=startY+Math.ceil(H/T)+2;
+
+ for(let y=startY;y<endY;y++){
+  for(let x=startX;x<endX;x++){
+   const sx=Math.floor(x*T-camera.x);
+   const sy=Math.floor(y*T-camera.y);
+
+   if(tile(x,y))drawWall(x,y,sx,sy);
+   else drawGround(x,y,sx,sy);
+  }
+ }
+
+ const visible=decor.filter(d=>
+  d.x>=startX-2&&d.x<=endX&&
+  d.y>=startY-2&&d.y<=endY
+ );
+
+ visible.sort((a,b)=>a.y-b.y);
+
+ for(const d of visible){
+  const sx=Math.floor(d.x*T-camera.x);
+  const sy=Math.floor(d.y*T-camera.y);
+
+  if(d.type==="tree")drawTree(d.x,d.y,sx,sy);
+  if(d.type==="rock")drawRock(sx,sy);
+  if(d.type==="flower")drawFlower(sx,sy,d.x,d.y);
+  if(d.type==="mushroom")drawMushroom(sx,sy);
+  if(d.type==="crystal")drawCrystal(sx,sy);
+
+  if(d.type==="grass"){
+   ctx.fillStyle="#b4c77d";
+   ctx.fillRect(sx+7,sy+11,2,8);
+   ctx.fillRect(sx+12,sy+8,2,10);
+   ctx.fillRect(sx+15,sy+13,2,6);
+   ctx.fillStyle="#d3df91";
+   ctx.fillRect(sx+11,sy+8,2,3);
+  }
+ }
+}
+
+// ========================================
+// CORAÇÕES E PORTAL
+// ========================================
+
+function drawHeart(x,y){
+ const sx=Math.floor(x-camera.x);
+ const sy=Math.floor(y-camera.y);
+ const pulse=Math.sin(gameTime*.006)*1.5;
+
+ shadow(sx+10,sy+26,13,5,.4);
+
+ ctx.fillStyle="#542344";
+ ctx.fillRect(sx-3,sy+9,28,19);
+
+ ctx.fillStyle="#e83e86";
+ ctx.fillRect(sx+1,sy+3-pulse,8,8);
+ ctx.fillRect(sx+12,sy+3-pulse,8,8);
+ ctx.fillRect(sx-2,sy+8-pulse,24,8);
+ ctx.fillRect(sx+2,sy+15-pulse,16,6);
+ ctx.fillRect(sx+7,sy+20-pulse,7,5);
+
+ ctx.fillStyle="#ff9fc9";
+ ctx.fillRect(sx+3,sy+4-pulse,3,3);
+ ctx.fillStyle="white";
+ ctx.fillRect(sx+14,sy+4-pulse,3,2);
+}
+
+function drawPortal(){
+ const sx=Math.floor(portal.x-camera.x);
+ const sy=Math.floor(portal.y-camera.y);
+ const pulse=Math.sin(gameTime*.004)*2;
+
+ shadow(sx+12,sy+39,25,7,.5);
+
+ ctx.fillStyle="#49305f";
+ ctx.fillRect(sx,sy+3,25,38);
+ ctx.fillStyle="#8050a4";
+ ctx.fillRect(sx+3,sy,19,39);
+ ctx.fillStyle="#d18ae9";
+ ctx.fillRect(sx+6,sy+4,13,31);
+ ctx.fillStyle="#211b48";
+ ctx.fillRect(sx+9,sy+9,8,25);
+ ctx.fillStyle="#9e75e8";
+ ctx.fillRect(sx+10,sy+11,3,17);
+ ctx.fillStyle="#fff0ff";
+ ctx.fillRect(sx+11,sy+12,2,5);
+ ctx.fillStyle="#9ff8ef";
+ ctx.fillRect(sx-5,sy+10+pulse,3,4);
+ ctx.fillStyle="#e9aaff";
+ ctx.fillRect(sx+29,sy+15-pulse,3,4);
+
+ if(collected===3){
+  ctx.globalAlpha=.35+Math.sin(gameTime*.008)*.2;
+  ctx.strokeStyle="#f6caff";
+  ctx.lineWidth=3;
+  ctx.strokeRect(sx-5,sy-5,35,49);
+  ctx.globalAlpha=1;
+ }
+}
+
+// ========================================
+// SETA DE ORIENTAÇÃO
+// ========================================
+
+function getTarget(){
+ if(collected===3)
+  return{x:portal.x+12,y:portal.y+18,type:"portal"};
+
+ let remaining=hearts.filter(h=>!h.got);
+ let nearest=remaining[0];
+
+ for(const h of remaining){
+  if(distance(player.x,player.y,h.x,h.y)<
+     distance(player.x,player.y,nearest.x,nearest.y)){
+   nearest=h;
+  }
+ }
+
+ return{x:nearest.x+10,y:nearest.y+12,type:"heart"};
+}
+
+function drawGuideArrow(){
+ const target=getTarget();
+ const px=player.x-camera.x+6;
+ const py=player.y-camera.y+3;
+ const tx=target.x-camera.x;
+ const ty=target.y-camera.y;
+ const angle=Math.atan2(ty-py,tx-px);
+ const pulse=Math.sin(gameTime*.009)*2;
+
+ if(tx>=0&&tx<=W&&ty>=0&&ty<=H){
+  ctx.save();
+  ctx.setLineDash([5,7]);
+  ctx.lineDashOffset=-gameTime*.025;
+  ctx.strokeStyle=target.type==="portal"?"#b9f8ffbb":"#ffb8dcbb";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(px,py);
+  ctx.lineTo(tx,ty);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(tx,ty);
+  ctx.rotate(angle);
+  ctx.fillStyle=target.type==="portal"?"#b9f8ff":"#ff8fc7";
+  ctx.beginPath();
+  ctx.moveTo(8,0);
+  ctx.lineTo(-5,-5);
+  ctx.lineTo(-3,0);
+  ctx.lineTo(-5,5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+ }
+
+ ctx.save();
+ ctx.translate(px,py+18-pulse);
+ ctx.rotate(angle);
+ ctx.shadowColor=target.type==="portal"?"#8ceeff":"#ff68ad";
+ ctx.shadowBlur=12;
+
+ ctx.fillStyle="#321d3e";
+ ctx.beginPath();
+ ctx.moveTo(13,0);
+ ctx.lineTo(-7,-7);
+ ctx.lineTo(-4,0);
+ ctx.lineTo(-7,7);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.fillStyle=target.type==="portal"?"#aaf5ff":"#ff9dcc";
+ ctx.beginPath();
+ ctx.moveTo(11,0);
+ ctx.lineTo(-5,-5);
+ ctx.lineTo(-2,0);
+ ctx.lineTo(-5,5);
+ ctx.closePath();
+ ctx.fill();
+ ctx.restore();
+
+ ctx.font="bold 10px Arial";
+ ctx.textAlign="center";
+ ctx.fillStyle="#fff";
+ ctx.shadowColor="#28142f";
+ ctx.shadowBlur=4;
+ ctx.fillText(target.type==="portal"?"PORTAL":"CORAÇÃO",px,py+35-pulse);
+ ctx.shadowBlur=0;
+}
+
+// ========================================
+// RIZE — ENTRADA E ANIMAÇÃO ARTICULADA
+// ========================================
+
+
+
+
+
+function drawPortal(){
+ const sx=Math.floor(portal.x-camera.x);
+ const sy=Math.floor(portal.y-camera.y);
+ const pulse=Math.sin(gameTime*.004)*2;
+
+ shadow(sx+12,sy+39,25,7,.5);
+
+ ctx.fillStyle="#30101c";
+ ctx.fillRect(sx,sy+3,25,38);
+
+ ctx.fillStyle="#8f233b";
+ ctx.fillRect(sx+3,sy,19,39);
+
+ ctx.fillStyle="#d63853";
+ ctx.fillRect(sx+6,sy+4,13,31);
+
+ ctx.fillStyle="#210b16";
+ ctx.fillRect(sx+9,sy+9,8,25);
+
+ ctx.fillStyle="#ff5368";
+ ctx.fillRect(sx+10,sy+11,3,17);
+
+ ctx.fillStyle="#ffe5e8";
+ ctx.fillRect(sx+11,sy+12,2,5);
+
+ ctx.fillStyle="#ff304d";
+ ctx.fillRect(sx-5,sy+10+pulse,3,4);
+ ctx.fillRect(sx+29,sy+15-pulse,3,4);
+
+ if(collected===3){
+  ctx.globalAlpha=.35+Math.sin(gameTime*.008)*.2;
+  ctx.strokeStyle="#ff263f";
+  ctx.lineWidth=3;
+  ctx.strokeRect(sx-5,sy-5,35,49);
+  ctx.globalAlpha=1;
+ }
+}
+
+
+
+
+
+// ===== ILUMINAÇÃO MÁGICA DA FLORESTA =====
+
+let forestLights = [];
+
+function createForestLights() {
+  forestLights = [];
+
+  for (let i = 0; i < 45; i++) {
+    forestLights.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: 1 + Math.random() * 2.5,
+      speed: 0.15 + Math.random() * 0.45,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.3 + Math.random() * 0.6
+    });
+  }
+}
+
+function drawForestLights(time) {
+  ctx.save();
+
+  for (const p of forestLights) {
+    const pulse = (Math.sin(time * 0.002 + p.phase) + 1) / 2;
+
+    const alpha = p.alpha * (0.35 + pulse * 0.65);
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#b9ffb0";
+    ctx.shadowColor = "#8aff9c";
+    ctx.shadowBlur = 12;
+
+    ctx.beginPath();
+    ctx.arc(
+      p.x,
+      p.y + Math.sin(time * 0.001 + p.phase) * 5,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+
+    p.y -= p.speed;
+
+    if (p.y < -10) {
+      p.y = canvas.height + 10;
+      p.x = Math.random() * canvas.width;
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawForestAtmosphere(time) {
+  ctx.save();
+
+  // Névoa suave
+  const gradient = ctx.createLinearGradient(
+    0, 0, 0, canvas.height
+  );
+
+  gradient.addColorStop(0, "rgba(80,120,120,0.04)");
+  gradient.addColorStop(0.5, "rgba(90,150,120,0.09)");
+  gradient.addColorStop(1, "rgba(15,35,30,0.18)");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Luz ambiente pulsante
+  const glow = 0.04 + Math.sin(time * 0.001) * 0.015;
+
+  const light = ctx.createRadialGradient(
+    canvas.width * 0.5,
+    canvas.height * 0.25,
+    5,
+    canvas.width * 0.5,
+    canvas.height * 0.25,
+    240
+  );
+
+  light.addColorStop(0, `rgba(180,255,190,${glow})`);
+  light.addColorStop(1, "rgba(180,255,190,0)");
+
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.restore();
+}
+
+// ========================================
+// PARTÍCULAS
+// ========================================
+
+function addParticles(x,y,color){
+ for(let i=0;i<18;i++){
+  particles.push({
+   x:x+Math.random()*15,
+   y:y+Math.random()*15,
+   vx:(Math.random()-.5)*2.5,
+   vy:(Math.random()-.5)*2.5,
+   life:35,color
+  });
+ }
+}
+
+function updateParticles(){
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.life--;
+  if(p.life<=0)particles.splice(i,1);
+ }
+}
+
+function drawParticles(){
+ for(const p of particles){
+  ctx.globalAlpha=p.life/35;
+  ctx.fillStyle=p.color;
+  ctx.fillRect(p.x-camera.x,p.y-camera.y,3,3);
+ }
+ ctx.globalAlpha=1;
+}
+
+// ========================================
+// VAGA-LUMES
+// ========================================
+
+function drawFireflies(){
+ const time=gameTime*.001;
+
+ for(const f of fireflies){
+  const alpha=.3+Math.sin(time*3+f.phase)*.4;
+  const x=f.x-camera.x;
+  const y=f.y-camera.y;
+
+  if(x<0||y<0||x>W||y>H)continue;
+
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle="#ffd8f0";
+  ctx.fillRect(x,y,3,3);
+
+  ctx.globalAlpha=alpha*.25;
+  ctx.fillRect(x-3,y-3,9,9);
+ }
+
+ ctx.globalAlpha=1;
+}
+
+// ========================================
+// ILUMINAÇÃO
+// ========================================
+
+function drawLighting(){
+ const px=player.x-camera.x+6;
+ const py=player.y-camera.y+6;
+
+ const gradient=ctx.createRadialGradient(px,py,35,px,py,250);
+ gradient.addColorStop(0,"#00000000");
+ gradient.addColorStop(.6,"#21152b18");
+ gradient.addColorStop(1,"#080d1c88");
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,W,H);
+
+}
+function updateHealthBar(){
+  const healthFill = document.getElementById("healthFill");
+  const healthText = document.getElementById("healthText");
+
+  const percentage = Math.max(0, playerHP / maxPlayerHP * 100);
+
+  healthFill.style.width = percentage + "%";
+  healthText.textContent = playerHP + " / " + maxPlayerHP + " HP";
+}
+
+// ========================================
+// ATUALIZAÇÃO DO JOGO
+// ========================================
+
+
+function createPetalRain() {
+  const container = document.getElementById("petalRain");
+
+  container.innerHTML = "";
+
+  for (let i = 0; i < 35; i++) {
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.textContent = "🌹";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (3 + Math.random() * 4) + "s";
+    petal.style.animationDelay = Math.random() * 3 + "s";
+
+    container.appendChild(petal);
+  }
+}
+
+  // DANO INDIVIDUAL DOS KAGUNES
+function update(){
+  if(won) return;
+
+  if(playerInvulnerability > 0){
+    playerInvulnerability--;
+  }
+
+  if(attackCooldown > 0){
+    attackCooldown--;
+  }
+
+  // ATUALIZA OS TEMPORIZADORES DOS KAGUNES
+  for(let i = 0; i < kaguneAttackTimers.length; i++){
+    if(kaguneAttackTimers[i] >= 0){
+      kaguneAttackTimers[i]++;
+
+      if(kaguneAttackTimers[i] >
+        KAGUNE_ATTACK_DURATION + i * KAGUNE_ATTACK_STAGGER){
+        kaguneAttackTimers[i] = -1;
+      }
+    }
+  }
+
+  // DANO INDIVIDUAL DOS KAGUNES
+  for(let i = 0; i < 4; i++){
+    if(kaguneAttackTimers[i] >= 6 && !attackHits[i]){
+      attackHits[i] = true;
+
+      if(attackTarget && enemies.includes(attackTarget)){
+        const dist = distance(
+          player.x + 6,
+          player.y + 6,
+          attackTarget.x + 6,
+          attackTarget.y + 6
+        );
+
+        if(dist <= ATTACK_RANGE){
+          const damage = 10 + collected * 10;
+         attackTarget.hp -= damage;
+
+          addParticles(attackTarget.x, attackTarget.y, "#ff315f");
+
+          if(attackTarget.hp <= 0){
+            addParticles(attackTarget.x, attackTarget.y, "#ff8bc8");
+            enemies.splice(enemies.indexOf(attackTarget), 1);
+            attackTarget = null;
+          }
+        }
+      }
+    }
+  }
+
+  // MOVIMENTAÇÃO DO JOGADOR
+  let dx = 0;
+  let dy = 0;
+
+  // TECLADO
+if(keys.left || keys.a) dx--;
+if(keys.right || keys.d) dx++;
+if(keys.up || keys.w) dy--;
+if(keys.down || keys.s) dy++;
+
+ // JOYSTICK
+ dx += joystickX;
+ dy += joystickY;
+
+  if(dx !== 0 || dy !== 0){
+    const length = Math.hypot(dx, dy);
+    dx /= length;
+    dy /= length;
+
+    const nextX = player.x + dx * player.speed;
+    const nextY = player.y + dy * player.speed;
+
+    if(!blocked(nextX, player.y)) player.x = nextX;
+    if(!blocked(player.x, nextY)) player.y = nextY;
+
+    if(Math.abs(dx) > Math.abs(dy)){
+      player.dir = dx > 0 ? "right" : "left";
+    }else{
+      player.dir = dy > 0 ? "down" : "up";
+    }
+
+    player.moving = true;
+    player.walk += 0.35;
+  }else{
+    player.moving = false;
+  }
+
+  // CÂMERA
+  camera.x = player.x - canvas.width / 2;
+  camera.y = player.y - canvas.height / 2;
+
+ // COLETA DOS CORAÇÕES
+for(let i = hearts.length - 1; i >= 0; i--){
+  const heart = hearts[i];
+
+  if(distance(player.x, player.y, heart.x, heart.y) < 20){
+    hearts.splice(i, 1);
+    collected++;
+
+    document.getElementById("count").textContent = collected;
+
+    document.getElementById("message").textContent =
+      "Corações encontrados: " + collected + "/3 ❤️";
+
+    addParticles(heart.x, heart.y, "#ff5caa");
+  }
+}
+
+// COLETAR CARTINHAS
+for(const note of loveNotes) {
+
+  if(!note.got &&
+    distance(player.x,player.y,note.x,note.y)<22) {
+
+    note.got=true;
+
+    document.getElementById("message").textContent =
+      romanticMessages[note.id];
+
+    addParticles(note.x,note.y,"#ffb6df");
+  }
+}
+
+// COLETAR FLORES
+for(const flower of loveFlowers) {
+
+  if(!flower.got &&
+    distance(player.x,player.y,flower.x,flower.y)<22) {
+
+    flower.got=true;
+
+    document.getElementById("message").textContent =
+      flowerMessages[flower.id];
+
+    addParticles(flower.x,flower.y,"#ff79c6");
+  }
+}
+
+// INIMIGOS E PARTÍCULAS
+updateEnemies();
+updateParticles();
+
+// ENTRADA NO PORTAL
+if(
+  collected >= 3 &&
+  distance(
+    player.x + 6,
+    player.y + 6,
+    portal.x + 12,
+    portal.y + 18
+  ) < 35
+){
+  if(currentLevel < totalLevels){
+
+    currentLevel++;
+
+    document.getElementById("message").textContent =
+      "Fase " + currentLevel + " começando! ❤️";
+
+    makeWorld();
+
+        }else{
+
+    won = true;
+
+    document.getElementById("victory").style.display = "flex";
+
+    createPetalRain();
+
+    }
+  }
+}
+
+
+// ========================================
+// DESENHO FINAL
+// ========================================
+
+function drawLoveCollectibles() {
+
+  // CARTINHAS
+  for(const note of loveNotes) {
+
+    if(note.got) continue;
+
+    const x = note.x-camera.x;
+    const y = note.y-camera.y;
+    const pulse = Math.sin(gameTime*.006)*3;
+
+    ctx.save();
+
+    ctx.shadowColor="#ff8acb";
+    ctx.shadowBlur=12;
+
+    ctx.fillStyle="#fff0f5";
+    ctx.fillRect(x-5,y-5+pulse,20,15);
+
+    ctx.fillStyle="#e85d9c";
+    ctx.fillRect(x-2,y-2+pulse,14,2);
+    ctx.fillRect(x-2,y+2+pulse,10,2);
+
+    ctx.fillStyle="#ff477f";
+    ctx.font="12px Arial";
+    ctx.fillText("♥",x+1,y-8+pulse);
+
+    ctx.restore();
+  }
+
+  // FLORES
+  for(const flower of loveFlowers) {
+
+    if(flower.got) continue;
+
+    const x = flower.x-camera.x;
+    const y = flower.y-camera.y;
+    const pulse = Math.sin(gameTime*.005)*2;
+
+    ctx.save();
+
+    ctx.shadowColor="#ff9bd5";
+    ctx.shadowBlur=12;
+
+    ctx.fillStyle="#65a85c";
+    ctx.fillRect(x+4,y+5,3,12);
+
+    ctx.fillStyle="#ff83c5";
+    ctx.fillRect(x,y-2+pulse,5,5);
+    ctx.fillRect(x+7,y-2+pulse,5,5);
+    ctx.fillRect(x+3,y-6+pulse,5,5);
+    ctx.fillRect(x+3,y+3+pulse,5,5);
+
+    ctx.fillStyle="#ffe38b";
+    ctx.fillRect(x+4,y,4,4);
+
+    ctx.restore();
+  }
+}
+
+function render(){
+  ctx.clearRect(0,0,W,H);
+
+  drawWorld();
+
+  drawForestAtmosphere(performance.now());
+  drawForestLights(performance.now());
+
+  drawPortal();
+  drawEnemies();
+
+  for(const h of hearts){
+    if(!h.got) drawHeart(h.x,h.y);
+  }
+  drawLoveCollectibles();
+  if(introDone) drawGuideArrow();
+
+  drawParticles();
+  drawFireflies();
+
+  // Rize desenhada por cima do cenário
+  drawCharacter();
+  // Iluminação final suave
+  drawLighting();
+}
+
+
+// ATACAR COM A KAGUNE
+
+function attackWithKagune(){
+
+  if(won || attackCooldown > 0) return;
+
+  attackCooldown = ATTACK_COOLDOWN;
+
+  kaguneAttackTimers = [0, 0, 0, 0];
+  attackHits = [false, false, false, false];
+  attacking = true;
+
+  let target = null;
+  let nearestDistance = Infinity;
+
+  for(const enemy of enemies){
+    const dist = distance(
+      player.x + 6,
+      player.y + 6,
+      enemy.x + 6,
+      enemy.y + 6
+    );
+
+    if(dist < nearestDistance){
+      nearestDistance = dist;
+      target = enemy;
+    }
+  }
+
+  attackTarget = target;
+
+  if(target){
+    const dx = target.x - player.x;
+    const dy = target.y - player.y;
+
+    if(Math.abs(dx) > Math.abs(dy)){
+      attackDirection = dx > 0 ? "right" : "left";
+    }else{
+      attackDirection = dy > 0 ? "down" : "up";
+    }
+  }else{
+    attackDirection = player.dir;
+  }
+}
+
+document.getElementById("attackButton").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  attackWithKagune();
+});
+
+function drawCharacter(){
+  const t = gameTime * 0.001;
+  const step = player.moving ? Math.sin(player.walk * 0.48) : 0;
+  const bob = player.moving ? Math.abs(step) * 1.2 : 0;
+
+  if(!introDone && performance.now() - introStart >= 3400){
+    introDone = true;
+  }
+
+  const cx = Math.floor(player.x - camera.x + 6);
+  const fy = Math.floor(player.y - camera.y + 12 + bob);
+
+  const kaguneCount =
+    collected >= 3 ? 4 :
+    collected >= 2 ? 3 :
+    collected >= 1 ? 1 : 0;
+
+  const nearPortal =
+    collected >= 3 &&
+    distance(player.x,player.y,portal.x,portal.y) < 48;
+
+  ctx.save();
+  ctx.translate(cx,fy);
+
+  shadow(0,2,13,4,.48);
+
+  // AURA
+  if(nearPortal){
+    ctx.save();
+    ctx.globalAlpha=.3+Math.sin(t*5)*.12;
+    ctx.fillStyle="#b90020";
+    ctx.beginPath();
+    ctx.ellipse(0,-24,20,28,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // KAGUNES NOVAS
+ function drawKagune(index){
+
+  const side = index % 2 === 0 ? -1 : 1;
+  const row = Math.floor(index / 2);
+
+  const phase = t * 3.2 + index * 1.8;
+
+  // Movimento natural de descanso
+  const sway = Math.sin(phase) * 6;
+  const lift = Math.cos(phase) * 4;
+
+  // Ponto de origem nas costas
+  const startX = side * (5 + row * 2);
+  const startY = -28 + row * 5;
+
+  // Posição normal da ponta
+  const baseX = side * (24 + row * 9) + sway;
+  const baseY = -42 - lift + row * 8;
+
+  let endX = baseX;
+  let endY = baseY;
+
+  let midX = side * (18 + row * 7) + sway;
+  let midY = -23 + Math.sin(phase + 1) * 8;
+
+  // =================================
+  // MOVIMENTO INDIVIDUAL DE ATAQUE
+  // =================================
+
+  const timer = kaguneAttackTimers[index];
+
+  if(timer >= 0){
+
+    const progress =
+      (timer - index * KAGUNE_ATTACK_STAGGER) /
+      KAGUNE_ATTACK_DURATION;
+
+    if(progress >= 0 && progress <= 1){
+
+      // Movimento de chicote: avança e retorna
+      const strike = Math.sin(progress * Math.PI);
+
+      const angles = {
+        right: 0,
+        down: Math.PI / 2,
+        left: Math.PI,
+        up: -Math.PI / 2
+      };
+
+      const angle = angles[attackDirection];
+
+      // Pequena separação entre as pontas
+      const spread = (index - 1.5) * 6;
+
+      const perpendicularX = -Math.sin(angle);
+      const perpendicularY = Math.cos(angle);
+
+      // Destino do ataque
+      const targetX =
+        Math.cos(angle) * (34 + row * 8) +
+        perpendicularX * spread;
+
+      const targetY =
+        Math.sin(angle) * (28 + row * 8) +
+        perpendicularY * spread - 8;
+
+      // Cada kagune alcança uma posição diferente
+      endX = baseX + (targetX - baseX) * strike;
+      endY = baseY + (targetY - baseY) * strike;
+
+      // Curva individual
+      const curveX = Math.cos(angle + side * 0.45) * 13;
+      const curveY = Math.sin(angle + side * 0.45) * 13;
+
+      midX += curveX * strike;
+      midY += curveY * strike - strike * 7;
+    }
+  }
+
+  ctx.save();
+
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // Sombra
+  ctx.strokeStyle = "#280611";
+  ctx.lineWidth = 8 - row;
+
+  ctx.beginPath();
+  ctx.moveTo(startX, startY);
+  ctx.quadraticCurveTo(midX, midY, endX, endY);
+  ctx.stroke();
+
+  // Corpo vermelho
+  ctx.strokeStyle = "#a91532";
+  ctx.lineWidth = 5 - row * .35;
+
+  ctx.beginPath();
+  ctx.moveTo(startX, startY);
+  ctx.quadraticCurveTo(midX, midY, endX, endY);
+  ctx.stroke();
+
+  // Brilho
+  ctx.strokeStyle = "#ef5264";
+  ctx.lineWidth = 1.5;
+
+  ctx.beginPath();
+  ctx.moveTo(startX, startY);
+  ctx.quadraticCurveTo(
+    midX - side * 2,
+    midY - 2,
+    endX,
+    endY
+  );
+  ctx.stroke();
+
+  // Articulação
+  ctx.fillStyle = "#c92d49";
+  ctx.fillRect(midX - 2, midY - 2, 4, 4);
+
+  // Ponta afiada
+  ctx.fillStyle = "#5b071b";
+
+  ctx.beginPath();
+  ctx.moveTo(endX - side * 2, endY + 3);
+  ctx.lineTo(endX + side * 2, endY - 2);
+  ctx.lineTo(endX + side * 7, endY - 9);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+  // Kagunes atrás do corpo
+  for(let i=0;i<kaguneCount;i++){
+    drawKagune(i);
+  }
+
+  // =================================
+  // CORPO ANTIGO DA RIZE
+  // =================================
+
+  // Pernas
+  ctx.fillStyle="#17151c";
+  ctx.fillRect(-6,-13+step*1.3,5,11);
+  ctx.fillRect(1,-13-step*1.3,5,11);
+
+  // Botas
+  ctx.fillStyle="#08090d";
+  ctx.fillRect(-7,-4+step*1.3,7,4);
+  ctx.fillRect(0,-4-step*1.3,7,4);
+
+  // Vestido branco antigo
+  ctx.fillStyle="#f5f0f2";
+  ctx.beginPath();
+  ctx.moveTo(-6,-35);
+  ctx.lineTo(6,-35);
+  ctx.lineTo(10,-13);
+  ctx.lineTo(-10,-13);
+  ctx.closePath();
+  ctx.fill();
+
+  // Sombras do vestido
+  ctx.fillStyle="#d8cbd8";
+  ctx.fillRect(-5,-32,2,15);
+  ctx.fillRect(3,-31,2,13);
+  ctx.fillRect(-8,-16,16,2);
+
+  // Brilho
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(-4,-33,2,13);
+  ctx.fillRect(1,-30,2,10);
+
+  // Barra
+  ctx.fillStyle="#b9a9ba";
+  ctx.fillRect(-10,-13,20,1);
+
+  // Braços
+  ctx.strokeStyle="#e9c3c2";
+  ctx.lineWidth=3;
+  ctx.lineCap="round";
+
+  ctx.beginPath();
+  ctx.moveTo(-6,-33);
+  ctx.lineTo(-10,-22+step*1.5);
+  ctx.moveTo(6,-33);
+  ctx.lineTo(10,-22-step*1.5);
+  ctx.stroke();
+
+  // Pescoço
+  ctx.fillStyle="#f0c9c5";
+  ctx.fillRect(-2,-40,4,6);
+
+  // Rosto antigo
+  ctx.fillStyle="#f4d0cb";
+  ctx.fillRect(-6,-48,12,11);
+
+  ctx.fillStyle="#d99eaa";
+  ctx.fillRect(4,-45,2,7);
+  ctx.fillRect(-5,-38,9,1);
+
+  // Orelhas
+  ctx.fillStyle="#e9b7b9";
+  ctx.fillRect(-8,-44,2,4);
+  ctx.fillRect(6,-44,2,4);
+
+  // Cabelo roxo antigo
+  ctx.fillStyle="#54265f";
+  ctx.fillRect(-8,-52,16,8);
+  ctx.fillRect(-9,-47,3,20);
+  ctx.fillRect(6,-47,3,20);
+  ctx.fillRect(-8,-30,3,5);
+  ctx.fillRect(5,-32,3,7);
+
+  // Brilho do cabelo
+  ctx.fillStyle="#87458f";
+  ctx.fillRect(-6,-51,10,2);
+  ctx.fillRect(-9,-44,2,12);
+  ctx.fillRect(7,-44,2,12);
+
+  // Franja
+  ctx.fillStyle="#63306d";
+  ctx.fillRect(-6,-47,12,3);
+  ctx.fillRect(-5,-44,4,3);
+  ctx.fillRect(2,-44,3,2);
+
+  // Olhos antigos
+  ctx.fillStyle="#542c45";
+  ctx.fillRect(-4,-42,2,2);
+  ctx.fillRect(3,-42,2,2);
+
+  // Olho ghoul
+  if(collected>=1){
+    ctx.fillStyle="#ff173d";
+    ctx.fillRect(2,-42,3,2);
+    ctx.fillStyle="#fff0ed";
+    ctx.fillRect(3,-42,1,1);
+  }
+
+  // Óculos antigos
+  ctx.strokeStyle="#29202e";
+  ctx.lineWidth=1;
+  ctx.strokeRect(-6,-44,5,4);
+  ctx.strokeRect(1,-44,5,4);
+
+  ctx.beginPath();
+  ctx.moveTo(-1,-42);
+  ctx.lineTo(1,-42);
+  ctx.stroke();
+
+  // Boca
+  ctx.fillStyle="#9c5265";
+  ctx.fillRect(-1,-38,3,1);
+
+  // Contorno
+  ctx.strokeStyle="#211523";
+  ctx.lineWidth=1;
+  ctx.strokeRect(-6,-48,12,11);
+
+  ctx.restore();
+}
+
+
+
+// ========================================
+// TECLADO
+// ========================================
+
+const keyMap={
+ arrowup:"up",
+ arrowdown:"down",
+ arrowleft:"left",
+ arrowright:"right"
+};
+
+function refreshKeys(){
+ keys={...keyboard};
+
+ for(const dir of Object.keys(touchPointers)){
+  if(touchPointers[dir].size>0)keys[dir]=true;
+ }
+}
+
+addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(k === " " && !e.repeat){
+  attackWithKagune();
+}
+
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))
+  e.preventDefault();
+
+ keyboard[k]=true;
+ if(keyMap[k])keyboard[keyMap[k]]=true;
+ refreshKeys();
+});
+
+addEventListener("keyup",e=>{
+ const k=e.key.toLowerCase();
+
+ keyboard[k]=false;
+ if(keyMap[k])keyboard[keyMap[k]]=false;
+ refreshKeys();
+});
+
+addEventListener("blur",()=>{
+ keyboard={};
+
+ for(const set of Object.values(touchPointers))set.clear();
+ refreshKeys();
+
+ for(const b of Object.values(buttons))b.classList.remove("pressed");
+});
+
+
+
+// ========================================
+// REINICIAR
+// ========================================
+
+function restart(){
+  keyboard = {};
+  keys = {};
+
+  for(const set of Object.values(touchPointers)) {
+    set.clear();
+  }
+
+  for(const button of Object.values(buttons)) {
+    button.classList.remove("pressed");
+  }
+
+  playerHP = 200;
+  currentLevel = 1;
+  playerInvulnerability = 0;
+
+  updateHealthBar();
+
+  gameStarted = false;
+
+  document.getElementById("victory").style.display = "none";
+  document.getElementById("gameOver").style.display = "none";
+  document.getElementById("startScreen").style.display = "flex";
+
+  makeWorld();
+}
+
+// ========================================
+// INICIAR
+// ========================================
+
+makeWorld();
+
+createForestLights();
+
+
+
+function drawEnemies(){
+
+  for(const enemy of enemies){
+
+    // Primeiro calcula a posição do inimigo
+    const x = enemy.x - camera.x;
+    const y = enemy.y - camera.y;
+
+    // BARRA DE VIDA
+    ctx.fillStyle = "#29101b";
+    ctx.fillRect(x-2,y-6,18,4);
+
+    ctx.fillStyle = "#ff315f";
+    ctx.fillRect(
+      x-2,
+      y-6,
+      18 * (enemy.hp / enemy.maxHp),
+      4
+    );
+
+    // Corpo do inimigo
+    ctx.fillStyle = "#280719";
+    ctx.fillRect(x-3,y+8,19,6);
+
+    ctx.fillStyle = "#a31542";
+    ctx.fillRect(x,y,13,13);
+
+    ctx.fillStyle = "#ff315f";
+    ctx.fillRect(x+2,y+2,9,5);
+
+    // Olhos
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x+3,y+5,2,2);
+    ctx.fillRect(x+8,y+5,2,2);
+  }
+}
+
+function enemyBlocked(x, y){
+
+  const size = 13;
+
+  const points = [
+    [x, y],
+    [x + size, y],
+    [x, y + size],
+    [x + size, y + size]
+  ];
+
+  for(const point of points){
+
+    const tileX = Math.floor(point[0] / T);
+    const tileY = Math.floor(point[1] / T);
+
+    if(tile(tileX, tileY) === 1){
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function updateEnemies(){
+
+  for(const enemy of enemies){
+
+    const dx = player.x - enemy.x;
+    const dy = player.y - enemy.y;
+    const dist = Math.hypot(dx, dy);
+
+    if(dist > 1){
+
+      const moveX = (dx / dist) * enemy.speed;
+      const moveY = (dy / dist) * enemy.speed;
+
+      const nextX = enemy.x + moveX;
+
+      if(!enemyBlocked(nextX, enemy.y)){
+        enemy.x = nextX;
+      }
+
+      const nextY = enemy.y + moveY;
+
+      if(!enemyBlocked(enemy.x, nextY)){
+        enemy.y = nextY;
+      }
+    }
+
+    if(dist < 15 && playerInvulnerability <= 0){
+
+      playerHP -= 10;
+
+      if(playerHP < 0){
+        playerHP = 0;
+      }
+
+      playerInvulnerability = 60;
+
+      updateHealthBar();
+
+      document.getElementById("message").textContent =
+        "Rize foi atingida! -" + 10 + " HP ❤️";
+
+      if(playerHP <= 0){document.getElementById("gameOver").style.display = "flex";
+        won = true;
+        document.getElementById("message").textContent =
+          "Rize foi derrotada! 💔";
+      }
+
+      return;
+    }
+  }
+}
+
+
+
+// TELA INICIAL
+let gameStarted = false;
+
+const originalUpdate = update;
+
+update = function() {
+  if (!gameStarted) return;
+  originalUpdate();
+};
+
+// BOTÃO DE INICIAR
+document.getElementById("startButton").addEventListener("click", () => {
+  document.getElementById("startScreen").style.display = "none";
+
+  gameStarted = true;
+  introStart = performance.now();
+});
+
+// LOOP PRINCIPAL
+function loop(timestamp) {
+  gameTime = timestamp || 0;
+
+  update();
+  render();
+
+  requestAnimationFrame(loop);
+}
+
+// INICIALIZAÇÃO
+requestAnimationFrame(loop);
+updateHealthBar();
+
+
+
+
+</script>
+</body>
+</html>
